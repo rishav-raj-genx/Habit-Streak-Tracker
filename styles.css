@@ -86,8 +86,9 @@ body {
   gap: 8px;
 }
 
-.habit-header h3 {
+.habit-header h2 {
   margin: 0;
+  font-size: 1.15rem;
 }
 
 .meta {
@@ -133,6 +134,7 @@ body {
 
 .day {
   background: #f7f8fa;
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px;

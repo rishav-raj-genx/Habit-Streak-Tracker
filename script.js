@@ -12,7 +12,8 @@ function loadHabits() {
   const saved = localStorage.getItem(storageKey);
   if (!saved) return [];
   try {
-    return JSON.parse(saved);
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
   } catch (error) {
     return [];
   }
@@ -139,6 +140,8 @@ function render() {
             data-habit-id="${habit.id}"
             data-date="${date.key}"
             title="${date.short}"
+            aria-pressed="${done}"
+            aria-label="${escapeHtml(habit.name)} on ${date.short}"
           >
             <span class="day-number">${date.label}</span>
             <span class="day-mark">${done ? "✓" : ""}</span>
@@ -151,7 +154,7 @@ function render() {
       <article class="habit-card">
         <div class="habit-header">
           <div>
-            <h3>${escapeHtml(habit.name)}</h3>
+            <h2>${escapeHtml(habit.name)}</h2>
             <p class="meta">${completedCount}/${dates.length} days completed</p>
           </div>
           <button type="button" class="delete-btn" data-habit-id="${habit.id}">Remove</button>
